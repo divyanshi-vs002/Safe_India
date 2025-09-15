@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DisasterEd Pro - UI Kit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .emergency-gradient {
+        background: linear-gradient(
+          135deg,
+          #f06666 0%,
+          #f4c471 50%,
+          #5be8bb 100%
+        );
+      }
+
+      .safety-gradient {
+        background: linear-gradient(135deg, #059669 0%, #0891b2 100%);
+      }
+
+      .alert-pulse {
+        animation: alertPulse 2s infinite;
+      }
+
+      @keyframes alertPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.05);
+          opacity: 0.8;
+        }
+      }
+
+      .drill-animation {
+        animation: drillMove 3s ease-in-out infinite;
+      }
+
+      @keyframes drillMove {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        50% {
+          transform: translateX(10px);
+        }
+      }
+
+      .emergency-blink {
+        animation: emergencyBlink 1s infinite;
+      }
+
+      @keyframes emergencyBlink {
+        0%,
+        50% {
+          background-color: #dc2626;
+        }
+        51%,
+        100% {
+          background-color: #991b1b;
+        }
+      }
+
+      .modal {
+        display: none;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .progress-ring {
+        transform: rotate(-90deg);
+      }
+
+      .progress-ring-circle {
+        transition: stroke-dashoffset 0.35s;
+        transform-origin: 50% 50%;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="emergency-gradient text-white py-8">
+      <div class="container mx-auto px-6 text-center">
+        <h1 class="text-4xl font-bold mb-2" style="color: rgb(30, 52, 50)">
+          <i class="fa-solid fa-circle-exclamation"></i> Safe_India
+        </h1>
+        <p class="text-xl opacity-90" style="color: rgb(41, 69, 67)">
+          Emergency Preparedness & Disaster Management Platform
+        </p>
+      </div>
+    </header>
+
+    <div class="container mx-auto px-6 py-12 space-y-16">
+      <!-- Emergency Alert Components -->
+      <section>
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">
+          <i class="fa-solid fa-exclamation"></i> Emergency Alert System
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Critical Alert -->
+          <div
+            class="bg-red-600 text-white p-6 rounded-xl shadow-lg alert-pulse"
+          >
+            <div class="flex items-center mb-4">
+              <div
+                class="w-8 h-8 bg-white rounded-full flex items-center justify-center mr-3"
+              >
+                <span class="text-red-600 font-bold text-lg">!</span>
+              </div>
+              <h3 class="text-xl font-bold">CRITICAL ALERT</h3>
+            </div>
+            <p class="mb-4">
+              Earthquake detected in your area. Take immediate shelter under
+              desk or table.
+            </p>
+            <div class="flex space-x-2">
+              <button
+                class="bg-white text-red-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+              >
+                I'M SAFE
+              </button>
+              <button
+                class="border border-white text-white px-4 py-2 rounded-lg hover:bg-white hover:text-red-600 transition-colors"
+              >
+                NEED HELP
+              </button>
+            </div>
+          </div>
+
+          <!-- Warning Alert -->
+          <div class="bg-orange-500 text-white p-6 rounded-xl shadow-lg">
+            <div class="flex items-center mb-4">
+              <div
+                class="w-8 h-8 bg-white rounded-full flex items-center justify-center mr-3"
+              >
+                <span class="text-orange-500 font-bold"
+                  ><i class="fa-solid fa-triangle-exclamation"></i
+                ></span>
+              </div>
+              <h3 class="text-xl font-bold">WARNING</h3>
+            </div>
+            <p class="mb-4">
+              Heavy rainfall expected. Flood drill scheduled for 2:00 PM today.
+            </p>
+            <button
+              class="bg-white text-orange-500 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+            >
+              VIEW DETAILS
+            </button>
+          </div>
+
+          <!-- Info Alert -->
+          <div class="bg-blue-600 text-white p-6 rounded-xl shadow-lg">
+            <div class="flex items-center mb-4">
+              <div
+                class="w-8 h-8 bg-white rounded-full flex items-center justify-center mr-3"
+              >
+                <span class="text-blue-600 font-bold"
+                  ><i class="fa-solid fa-circle-info"></i
+                ></span>
+              </div>
+              <h3 class="text-xl font-bold">INFORMATION</h3>
+            </div>
+            <p class="mb-4">
+              Fire safety training module now available. Complete by Friday.
+            </p>
+            <button
+              class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+            >
+              START TRAINING
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Disaster Type Cards -->
+      <section>
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">
+          <i class="fa-solid fa-tornado"></i> Disaster Preparedness Modules
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow group"
+          >
+            <div
+              class="h-32 bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center"
+            >
+              <span class="text-6xl">🔥</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-gray-800 mb-2">
+                Fire Safety
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Learn fire prevention, evacuation routes, and emergency
+                procedures.
+              </p>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-sm text-gray-500">Progress: 75%</span>
+                <span
+                  class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-semibold"
+                  >ACTIVE</span
+                >
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                <div
+                  class="bg-red-500 h-2 rounded-full"
+                  style="width: 75%"
+                ></div>
+              </div>
+              <button
+                class="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg transition-colors"
+              >
+                Continue Learning
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
+          >
+            <div
+              class="h-32 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center"
+            >
+              <span class="text-6xl">🌊</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-gray-800 mb-2">
+                Flood Response
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Understand flood risks and learn proper evacuation techniques.
+              </p>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-sm text-gray-500">Progress: 45%</span>
+                <span
+                  class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-semibold"
+                  >IN PROGRESS</span
+                >
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                <div
+                  class="bg-blue-500 h-2 rounded-full"
+                  style="width: 45%"
+                ></div>
+              </div>
+              <button
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition-colors"
+              >
+                Continue Learning
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
+          >
+            <div
+              class="h-32 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center"
+            >
+              <span class="text-6xl">🏠</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-gray-800 mb-2">
+                Earthquake Safety
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Master drop, cover, and hold techniques for earthquake response.
+              </p>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-sm text-gray-500">Progress: 90%</span>
+                <span
+                  class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-semibold"
+                  >ALMOST DONE</span
+                >
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                <div
+                  class="bg-yellow-500 h-2 rounded-full"
+                  style="width: 90%"
+                ></div>
+              </div>
+              <button
+                class="w-full bg-yellow-600 hover:bg-yellow-700 text-white py-2 rounded-lg transition-colors"
+              >
+                Complete Module
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
+          >
+            <div
+              class="h-32 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center"
+            >
+              <span class="text-6xl">🏥</span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-gray-800 mb-2">
+                First Aid
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Essential first aid skills for emergency situations.
+              </p>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-sm text-gray-500">Progress: 0%</span>
+                <span
+                  class="bg-gray-100 text-gray-800 px-2 py-1 rounded-full text-xs font-semibold"
+                  >NOT STARTED</span
+                >
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                <div
+                  class="bg-green-500 h-2 rounded-full"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <button
+                class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition-colors"
+              >
+                Start Learning
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Virtual Drill Interface -->
+      <section>
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">
+          🎯 Virtual Drill Center
+        </h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="bg-white rounded-xl shadow-lg p-8">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-2xl font-semibold text-gray-800">
+                Fire Evacuation Drill
+              </h3>
+              <span
+                class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold"
+                >LIVE</span
+              >
+            </div>
+
+            <div class="mb-6">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-medium text-gray-700"
+                  >Drill Progress</span
+                >
+                <span class="text-sm text-gray-500">Step 3 of 5</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-3">
+                <div
+                  class="bg-red-500 h-3 rounded-full transition-all duration-500"
+                  style="width: 60%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+              <h4 class="font-semibold text-red-800 mb-2">
+                Current Instruction:
+              </h4>
+              <p class="text-red-700">
+                Move quickly but calmly to the nearest exit. Do not use
+                elevators. Follow the green exit signs.
+              </p>
+            </div>
+
+            <div class="flex space-x-3">
+              <button
+                class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-semibold transition-colors drill-animation"
+              >
+                NEXT STEP
+              </button>
+              <button
+                class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+              >
+                PAUSE
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg p-8">
+            <h3 class="text-2xl font-semibold text-gray-800 mb-6">
+              Drill Schedule
+            </h3>
+            <div class="space-y-4">
+              <div
+                class="flex items-center justify-between p-4 bg-blue-50 border border-blue-200 rounded-lg"
+              >
+                <div class="flex items-center">
+                  <div
+                    class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-4"
+                  >
+                    <span class="text-white font-bold">🌊</span>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">
+                      Flood Evacuation
+                    </h4>
+                    <p class="text-sm text-gray-600">Today, 2:00 PM</p>
+                  </div>
+                </div>
+                <button
+                  class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+                >
+                  JOIN
+                </button>
+              </div>
+
+              <div
+                class="flex items-center justify-between p-4 bg-gray-50 border border-gray-200 rounded-lg"
+              >
+                <div class="flex items-center">
+                  <div
+                    class="w-12 h-12 bg-gray-400 rounded-full flex items-center justify-center mr-4"
+                  >
+                    <span class="text-white font-bold">🏠</span>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">
+                      Earthquake Response
+                    </h4>
+                    <p class="text-sm text-gray-600">Tomorrow, 10:00 AM</p>
+                  </div>
+                </div>
+                <button
+                  class="bg-gray-400 text-white px-4 py-2 rounded-lg text-sm cursor-not-allowed"
+                >
+                  SCHEDULED
+                </button>
+              </div>
+
+              <div
+                class="flex items-center justify-between p-4 bg-green-50 border border-green-200 rounded-lg"
+              >
+                <div class="flex items-center">
+                  <div
+                    class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mr-4"
+                  >
+                    <span class="text-white font-bold">✓</span>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">
+                      Fire Safety Drill
+                    </h4>
+                    <p class="text-sm text-gray-600">Completed - Score: 95%</p>
+                  </div>
+                </div>
+                <button
+                  class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+                >
+                  REVIEW
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Emergency Contacts & Communication -->
+      <section>
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">
+          📞 Emergency Communication
+        </h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-6">
+              Quick Contacts
+            </h3>
+            <div class="space-y-4">
+              <div
+                class="flex items-center justify-between p-3 bg-red-50 border border-red-200 rounded-lg"
+              >
+                <div class="flex items-center">
+                  <div
+                    class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center mr-3"
+                  >
+                    <span class="text-white font-bold text-sm">🚨</span>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">
+                      Emergency Services
+                    </h4>
+                    <p class="text-sm text-gray-600">112</p>
+                  </div>
+                </div>
+                <button
+                  class="emergency-blink text-white px-4 py-2 rounded-lg font-semibold"
+                >
+                  CALL
+                </button>
+              </div>
+
+              <div
+                class="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg"
+              >
+                <div class="flex items-center">
+                  <div
+                    class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mr-3"
+                  >
+                    <span class="text-white font-bold text-sm">🏫</span>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">School Admin</h4>
+                    <p class="text-sm text-gray-600">+91 98765 43210</p>
+                  </div>
+                </div>
+                <button
+                  class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+                >
+                  CALL
+                </button>
+              </div>
+
+              <div
+                class="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg"
+              >
+                <div class="flex items-center">
+                  <div
+                    class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center mr-3"
+                  >
+                    <span class="text-white font-bold text-sm">🏥</span>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">
+                      Medical Emergency
+                    </h4>
+                    <p class="text-sm text-gray-600">108</p>
+                  </div>
+                </div>
+                <button
+                  class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+                >
+                  CALL
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-6">
+              Safety Status
+            </h3>
+            <div class="text-center mb-6">
+              <div
+                class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <span class="text-4xl">✅</span>
+              </div>
+              <h4 class="text-xl font-semibold text-green-600 mb-2">
+                I'M SAFE
+              </h4>
+              <p class="text-sm text-gray-600">Last updated: 2 minutes ago</p>
+            </div>
+            <div class="space-y-3">
+              <button
+                class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold transition-colors"
+              >
+                UPDATE STATUS: SAFE
+              </button>
+              <button
+                class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-semibold transition-colors"
+              >
+                NEED ASSISTANCE
+              </button>
+              <button
+                class="w-full border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50 transition-colors"
+              >
+                SEND LOCATION
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-6">Group Chat</h3>
+            <div class="h-48 bg-gray-50 rounded-lg p-4 mb-4 overflow-y-auto">
+              <div class="space-y-3">
+                <div class="bg-blue-100 p-3 rounded-lg">
+                  <p class="text-sm font-semibold text-blue-800">Admin</p>
+                  <p class="text-sm text-blue-700">
+                    Fire drill starting in 5 minutes. Please proceed to assembly
+                    point.
+                  </p>
+                  <p class="text-xs text-blue-600 mt-1">2:55 PM</p>
+                </div>
+                <div class="bg-green-100 p-3 rounded-lg ml-8">
+                  <p class="text-sm font-semibold text-green-800">You</p>
+                  <p class="text-sm text-green-700">Understood. On my way.</p>
+                  <p class="text-xs text-green-600 mt-1">2:56 PM</p>
+                </div>
+                <div class="bg-gray-100 p-3 rounded-lg">
+                  <p class="text-sm font-semibold text-gray-800">
+                    Class Monitor
+                  </p>
+                  <p class="text-sm text-gray-700">
+                    All students from Room 201 are safe at assembly point.
+                  </p>
+                  <p class="text-xs text-gray-600 mt-1">3:02 PM</p>
+                </div>
+              </div>
+            </div>
+            <div class="flex space-x-2">
+              <input
+                type="text"
+                placeholder="Type your message..."
+                class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+              <button
+                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
+              >
+                Send
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Dashboard Components -->
+      <section>
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">
+          📊 Admin Dashboard
+        </h2>
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+          <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+            <div
+              class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl">👥</span>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800">1,247</h3>
+            <p class="text-gray-600">Total Students</p>
+            <div class="mt-2">
+              <span class="text-green-600 text-sm font-semibold">↗ +5.2%</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+            <div
+              class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl">✅</span>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800">89%</h3>
+            <p class="text-gray-600">Drill Participation</p>
+            <div class="mt-2">
+              <span class="text-green-600 text-sm font-semibold">↗ +12%</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+            <div
+              class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl">🎯</span>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800">76%</h3>
+            <p class="text-gray-600">Training Completion</p>
+            <div class="mt-2">
+              <span class="text-yellow-600 text-sm font-semibold">→ +2%</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+            <div
+              class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl">⚠️</span>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800">3</h3>
+            <p class="text-gray-600">Active Alerts</p>
+            <div class="mt-2">
+              <span class="text-red-600 text-sm font-semibold">↗ +1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-6">
+              Preparedness Score by Class
+            </h3>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-gray-700"
+                  >Class 10-A</span
+                >
+                <span class="text-sm text-gray-500">95%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div
+                  class="bg-green-500 h-2 rounded-full"
+                  style="width: 95%"
+                ></div>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-gray-700">Class 9-B</span>
+                <span class="text-sm text-gray-500">87%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div
+                  class="bg-blue-500 h-2 rounded-full"
+                  style="width: 87%"
+                ></div>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-gray-700">Class 8-C</span>
+                <span class="text-sm text-gray-500">72%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div
+                  class="bg-yellow-500 h-2 rounded-full"
+                  style="width: 72%"
+                ></div>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-gray-700">Class 7-A</span>
+                <span class="text-sm text-gray-500">64%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div
+                  class="bg-red-500 h-2 rounded-full"
+                  style="width: 64%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-6">
+              Recent Activities
+            </h3>
+            <div class="space-y-4">
+              <div class="flex items-start space-x-3">
+                <div
+                  class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-green-600 text-sm">✓</span>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-gray-800">
+                    Fire drill completed successfully
+                  </p>
+                  <p class="text-xs text-gray-500">Class 10-A • 2 hours ago</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3">
+                <div
+                  class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-blue-600 text-sm">📚</span>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-gray-800">
+                    New earthquake safety module published
+                  </p>
+                  <p class="text-xs text-gray-500">System • 4 hours ago</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3">
+                <div
+                  class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-yellow-600 text-sm">⚠</span>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-gray-800">
+                    Weather alert issued for tomorrow
+                  </p>
+                  <p class="text-xs text-gray-500">NDMA • 6 hours ago</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-3">
+                <div
+                  class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <span class="text-purple-600 text-sm">👥</span>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-gray-800">
+                    25 new students enrolled in safety program
+                  </p>
+                  <p class="text-xs text-gray-500">Registration • 1 day ago</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gamification Elements -->
+      <section>
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">
+          🏆 Gamification & Achievements
+        </h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-6">
+              Your Achievements
+            </h3>
+            <div class="space-y-4">
+              <div
+                class="flex items-center p-3 bg-yellow-50 border border-yellow-200 rounded-lg"
+              >
+                <div
+                  class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center mr-4"
+                >
+                  <span class="text-white text-xl">🥇</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800">
+                    Fire Safety Expert
+                  </h4>
+                  <p class="text-sm text-gray-600">
+                    Completed all fire safety modules
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="flex items-center p-3 bg-blue-50 border border-blue-200 rounded-lg"
+              >
+                <div
+                  class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4"
+                >
+                  <span class="text-white text-xl">🎯</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800">Drill Master</h4>
+                  <p class="text-sm text-gray-600">
+                    Participated in 10+ drills
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="flex items-center p-3 bg-green-50 border border-green-200 rounded-lg"
+              >
+                <div
+                  class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4"
+                >
+                  <span class="text-white text-xl">🏥</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800">First Aid Hero</h4>
+                  <p class="text-sm text-gray-600">
+                    Mastered basic first aid skills
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-6">
+              Leaderboard
+            </h3>
+            <div class="space-y-3">
+              <div
+                class="flex items-center justify-between p-3 bg-yellow-50 border border-yellow-200 rounded-lg"
+              >
+                <div class="flex items-center">
+                  <span
+                    class="w-8 h-8 bg-yellow-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3"
+                    >1</span
+                  >
+                  <div>
+                    <p class="font-semibold text-gray-800">Priya Sharma</p>
+                    <p class="text-sm text-gray-600">Class 10-A</p>
+                  </div>
+                </div>
+                <span class="font-bold text-yellow-600">2,450 pts</span>
+              </div>
+
+              <div
+                class="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg"
+              >
+                <div class="flex items-center">
+                  <span
+                    class="w-8 h-8 bg-gray-400 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3"
+                    >2</span
+                  >
+                  <div>
+                    <p class="font-semibold text-gray-800">Rahul Kumar</p>
+                    <p class="text-sm text-gray-600">Class 9-B</p>
+                  </div>
+                </div>
+                <span class="font-bold text-gray-600">2,180 pts</span>
+              </div>
+
+              <div
+                class="flex items-center justify-between p-3 bg-orange-50 border border-orange-200 rounded-lg"
+              >
+                <div class="flex items-center">
+                  <span
+                    class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3"
+                    >3</span
+                  >
+                  <div>
+                    <p class="font-semibold text-gray-800">Anita Patel</p>
+                    <p class="text-sm text-gray-600">Class 10-C</p>
+                  </div>
+                </div>
+                <span class="font-bold text-orange-600">1,950 pts</span>
+              </div>
+
+              <div
+                class="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg"
+              >
+                <div class="flex items-center">
+                  <span
+                    class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3"
+                    >4</span
+                  >
+                  <div>
+                    <p class="font-semibold text-gray-800">You</p>
+                    <p class="text-sm text-gray-600">Class 9-A</p>
+                  </div>
+                </div>
+                <span class="font-bold text-blue-600">1,820 pts</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-6">
+              Progress Tracking
+            </h3>
+            <div class="text-center mb-6">
+              <div class="relative w-32 h-32 mx-auto">
+                <svg class="progress-ring w-32 h-32">
+                  <circle
+                    cx="64"
+                    cy="64"
+                    r="56"
+                    stroke="#e5e7eb"
+                    stroke-width="8"
+                    fill="transparent"
+                  ></circle>
+                  <circle
+                    cx="64"
+                    cy="64"
+                    r="56"
+                    stroke="#3b82f6"
+                    stroke-width="8"
+                    fill="transparent"
+                    stroke-dasharray="351.86"
+                    stroke-dashoffset="87.97"
+                    class="progress-ring-circle"
+                  ></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="text-2xl font-bold text-gray-800">75%</span>
+                </div>
+              </div>
+              <p class="text-gray-600 mt-2">Overall Progress</p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-600">Current Level</span>
+                <span class="font-semibold text-blue-600">Safety Scout</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-600">Next Level</span>
+                <span class="font-semibold text-gray-800">Safety Guardian</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-600">Points to Next Level</span>
+                <span class="font-semibold text-orange-600">180 pts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // Tab functionality would go here
+      function showTab(tabId) {
+        const tabContents = document.querySelectorAll(".tab-content");
+        tabContents.forEach((content) => content.classList.remove("active"));
+
+        const tabButtons = document.querySelectorAll(".tab-button");
+        tabButtons.forEach((button) => {
+          button.classList.remove("border-blue-500", "text-blue-600");
+          button.classList.add("border-transparent", "text-gray-500");
+        });
+
+        document.getElementById(tabId).classList.add("active");
+        event.target.classList.remove("border-transparent", "text-gray-500");
+        event.target.classList.add("border-blue-500", "text-blue-600");
+      }
+
+      // Modal functionality would go here
+      function openModal() {
+        document.getElementById("modal").classList.add("active");
+      }
+
+      function closeModal() {
+        document.getElementById("modal").classList.remove("active");
+      }
+
+      // Simulate real-time updates for emergency scenarios
+      setInterval(() => {
+        const alerts = document.querySelectorAll(".alert-pulse");
+        alerts.forEach((alert) => {
+          alert.style.transform =
+            alert.style.transform === "scale(1.02)"
+              ? "scale(1)"
+              : "scale(1.02)";
+        });
+      }, 2000);
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'97f90bfa1119a7a3',t:'MTc1Nzk0ODk4My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
